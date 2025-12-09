@@ -1,0 +1,135 @@
+.track-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: slideInUp 0.5s ease 0.1s backwards;
+}
+
+.track-thumbnail-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: slideInUp 0.5s ease 0.2s backwards;
+
+  @media (max-width: 768px) {
+    width: 220px;
+    height: 220px;
+  }
+
+  @media (max-width: 480px) {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+.thumbnail-loader {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2a2a2a, #3a3a3a, #2a2a2a);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.track-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+
+  &.loaded {
+    opacity: 1;
+  }
+}
+
+.favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-duration) ease;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.1);
+  }
+
+  &.active {
+    background: var(--accent-color);
+    color: #000;
+  }
+
+  svg {
+    transition: transform var(--transition-duration) ease;
+  }
+
+  &.active svg {
+    transform: scale(1.2);
+  }
+}
+
+.track-details {
+  text-align: center;
+  animation: slideInUp 0.5s ease 0.3s backwards;
+}
+
+.track-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 24px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 20px;
+  }
+}
+
+.track-artist {
+  font-size: 14px;
+  color: var(--secondary-text);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

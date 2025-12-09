@@ -1,0 +1,21 @@
+.visualizer-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.visualizer-canvas {
+  width: 100%;
+  max-width: 280px;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  animation: slideInUp 0.5s ease 0.15s backwards;
+
+  @media (max-width: 768px) {
+    height: 100px;
+  }
+}

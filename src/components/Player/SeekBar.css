@@ -1,0 +1,63 @@
+.seek-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.time {
+  font-size: 12px;
+  color: var(--secondary-text);
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.seek-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: height var(--transition-duration) ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    height: 8px;
+  }
+
+  &:hover .seek-bar-thumb {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.seek-bar-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-color), rgba(29, 185, 84, 0.7));
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  transition: width 0.1s linear;
+}
+
+.seek-bar-thumb {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--accent-color), #1ed760);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(29, 185, 84, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-duration) ease;
+  margin-right: -7px;
+  border: 2px solid rgba(30, 215, 96, 0.3);
+}
+
+.seek-bar:hover .seek-bar-thumb {
+  box-shadow: 0 0 16px rgba(29, 185, 84, 0.8), 0 2px 12px rgba(0, 0, 0, 0.5);
+  transform: scale(1.1);
+}
